@@ -86,7 +86,7 @@
   </div>
 
 <script>
-/* ===== SOLVER: Warnsdorff + Backtracking (sama konsepnya dengan knights_tour.c) ===== */
+
 const N = 8;
 const DR = [2, 1, -1, -2, -2, -1, 1, 2];
 const DC = [1, 2, 2, 1, -1, -2, -2, -1];
@@ -122,8 +122,7 @@ function solveTour(sr, sc, closed, nodeLimit) {
   try { return rec(sr, sc, 0) ? { path: path.slice(), nodes } : null; }
   catch (e) { return null; }
 }
-/* Closed tour = siklus. Kalau dari kotak awal pilihan backtracking kelamaan (mis. pojok),
-   cari siklus dari kotak lain yang cepat, lalu putar urutannya supaya mulai dari kotak pilihan. */
+
 function solveClosed(sr, sc) {
   const direct = solveTour(sr, sc, true, 200000);
   if (direct) return direct;
@@ -137,10 +136,8 @@ function solveClosed(sr, sc) {
 </script>
 
 <script>
-/* ===== VISUALISASI ===== */
 const cv = document.getElementById('board'), ctx = cv.getContext('2d');
-const M = 48, PAD = 8;                    // margin kiri/atas untuk label koordinat, sisa kanan/bawah
-const S = (cv.width - M - PAD) / N;
+const M = 48, PAD = 8;
 const ACCENT = '#a63a2a', NAVY = '#1f3a5f';
 const $ = id => document.getElementById(id);
 let closed = false, start = [0, 0], path = [], shown = 0, playing = false, lastT = 0, showNums = true, fullView = false;
@@ -148,7 +145,7 @@ let closed = false, start = [0, 0], path = [], shown = 0, playing = false, lastT
 function setStatus(msg, err) { const s = $('status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : ''); }
 function setPlaying(on) { playing = on; $('btnPlay').textContent = on ? 'Jeda' : 'Putar'; }
 
-// warna panah mengikuti urutan langkah: awal terang, akhir gelap
+
 function stepColor(i) {
   const t = i / 62, a = [143, 163, 191], b = [23, 43, 74];
   return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',')})`;
@@ -160,7 +157,7 @@ function drawArrow(x1, y1, x2, y2, color, dashed) {
   ctx.save();
   ctx.lineCap = 'round';
   if (dashed) ctx.setLineDash([S * 0.12, S * 0.1]);
-  ctx.strokeStyle = 'rgba(253,251,247,.55)'; ctx.lineWidth = S * 0.08;   // halo agar terbaca di kotak gelap
+  ctx.strokeStyle = 'rgba(253,251,247,.55)'; ctx.lineWidth = S * 0.08;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(ex, ey); ctx.stroke();
   ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = S * 0.035;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(ex, ey); ctx.stroke();
@@ -259,7 +256,7 @@ function tick(t) {
 
 cv.addEventListener('click', e => {
   const rect = cv.getBoundingClientRect();
-  const k = cv.width / rect.width;   // ukuran tampil -> piksel kanvas
+  const k = cv.width / rect.width;
   const c = Math.floor(((e.clientX - rect.left) * k - M) / S), r = Math.floor(((e.clientY - rect.top) * k - M) / S);
   if (r < 0 || r > 7 || c < 0 || c > 7) return;
   start = [r, c]; path = []; resetAnim(); setStatus(`Posisi awal (${r}, ${c}). Tekan Cari Rute`);
